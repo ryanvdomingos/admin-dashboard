@@ -1,11 +1,359 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
+/* ==========================================================================
+   # 1. BASE / TAGS HTML PURAS 
+   ========================================================================== */
 body {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 100 900; 
   font-style: normal;
-  
   background-color: #e2e8f0; 
   margin: 0; 
+}
+
+header {
+    background-color: white; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 15px 40px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    padding: 30px; 
+}
+
+main h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+footer {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4; 
+    text-align: center; 
+    padding: 20px; 
+    color: #64748b; 
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+/* ==========================================================================
+   # 2. LAYOUT / ESTRUTURA MACRO (As classes)
+   ========================================================================== */
+.container-principal {
+    display: grid;
+    grid-template-columns: 250px 1fr; 
+    grid-template-rows: auto 1fr auto; 
+    min-height: 100vh; 
+}
+
+
+.sidebar {
+    grid-column: 1 / 2; 
+    grid-row: 1 / 4; 
+    background-color: #1992D4; 
+    color: white; 
+}
+
+.container-principal header {
+    grid-column: 2 / 3; 
+    grid-row: 1 / 2; 
+}
+
+.container-principal main {
+    grid-column: 2 / 3; 
+    grid-row: 2 / 3; 
+}
+
+
+/* ==========================================================================
+   # 3. COMPONENTS 
+   ========================================================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.dash-icon {
+    width: 45px;
+    height: 45px;
+    fill: white;
+}
+
+.sidebar ul {
+    display: grid;
+    gap: 15px;
+    list-style: none;
+    padding: 0 20px;
+    margin: 0 0 50px 0;
+}
+
+.sidebar li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+}
+
+.sidebar li, .sidebar a, .menu-icon {
+    transition: color 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    transform: translateX(10px);
+}
+
+.sidebar li:hover a {
+    color: #e2e8f0; 
+}
+
+.sidebar li:hover .menu-icon {
+    fill: #facc15; 
+}
+
+.menu-icon {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+/* ==========================================================================
+   # 4. HEADER (Cabeçalho)
+   ========================================================================== */
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-icon {
+    width: 24px;
+    height: 24px;
+    fill: #0f172a; 
+}
+
+#search {
+    width: 60%;
+    border: none;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    outline: none;
+    transition: background-color 0.2s;
+}
+
+#search:focus {
+    background-color: #cbd5e1; 
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 200px;
+    font-weight: bold;
+}
+
+.alert-icon {
+    width: 24px;
+    height: 24px;
+    fill: #0f172a; 
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.alert-icon:hover {
+    transform: scale(1.2);
+}
+
+.user-profile img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #facc15;
+    object-fit: cover;
+}
+
+.bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.greeting img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background-color: #facc15;
+    object-fit: cover;
+}
+
+.greeting p {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.greeting h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.buttons button {
+    background-color: #1992D4;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.buttons button:hover {
+    background-color: #157ab1;
+}
+
+.buttons button:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   # 5 PROJECTS GRID (A Grade de Projetos)
+   ========================================================================== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    border-left: 8px solid #facc15;
+}
+
+.project-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.project-card p {
+    margin: 0;
+    color: #64748b; 
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   # 6. SIDE WIDGETS (Lateral Direita: Avisos e Trending)
+   ========================================================================== */
+
+.widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.widgets-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.announcement-item {
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.announcement-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.annoucement-item h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.annoucement-item p {
+    margin: 0;
+    color: #64748b; 
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.trending-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.trending-user:last-child {
+    margin-bottom: 0;
+}
+
+.trending-user img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #facc15;
+    object-fit: cover;
+}
+
+.user-info p {
+    margin: 0;
+}
+
+.username {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #0f172a;
+    margin-bottom: 3px !important;
+}
+
+.user-title {
+    font-size: 0.9rem;
+    color: #64748b;
 }
